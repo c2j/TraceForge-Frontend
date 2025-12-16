@@ -8,6 +8,7 @@ import ForgeResults from './pages/ForgeResults';
 import ForgeNodes from './pages/ForgeNodes';
 import ForgeKernels from './pages/ForgeKernels';
 import ForgeSettings from './pages/ForgeSettings';
+import ForgeScenarios from './pages/ForgeScenarios';
 
 const App: React.FC = () => {
   return (
@@ -15,6 +16,7 @@ const App: React.FC = () => {
       <Routes>
         <Route path="/" element={<TFLayout />}>
           <Route index element={<ForgeDashboard />} />
+          <Route path="scenarios" element={<ForgeScenarios />} />
           <Route path="recorder" element={<ForgeRecorder />} />
           <Route path="editor" element={<ForgeEditor />} />
           <Route path="results" element={<ForgeResults />} />

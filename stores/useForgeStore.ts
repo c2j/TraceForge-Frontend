@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { Kernel, NodeAgent } from '../types';
+import { Language } from '../locales';
 
 interface ForgeState {
   projectName: string;
@@ -9,8 +10,10 @@ interface ForgeState {
   currentUser: string;
   kernels: Kernel[];
   nodes: NodeAgent[];
+  language: Language;
   setProjectName: (name: string) => void;
   toggleConnection: () => void;
+  setLanguage: (lang: Language) => void;
 }
 
 export const useForgeStore = create<ForgeState>((set) => ({
@@ -27,6 +30,8 @@ export const useForgeStore = create<ForgeState>((set) => ({
     { id: 'local', name: 'Local Desktop (This PC)', ip: '127.0.0.1', status: 'ONLINE', cpuUsage: 12, memUsage: 45, kernels: ['86', 'Latest'] },
     { id: 'rem-1', name: 'ForgeAgent-01', ip: '192.168.1.100', status: 'BUSY', cpuUsage: 70, memUsage: 50, kernels: ['Latest'] },
   ],
+  language: 'en', // Default language
   setProjectName: (name) => set({ projectName: name }),
   toggleConnection: () => set((state) => ({ isConnected: !state.isConnected })),
+  setLanguage: (lang) => set({ language: lang }),
 }));

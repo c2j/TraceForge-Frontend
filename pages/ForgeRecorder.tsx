@@ -4,6 +4,7 @@ import {
   MousePointer, ChevronDown, Clock, MoveRight,
   MonitorPlay, Trash2, Edit2, AlertCircle
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const ForgeRecorder: React.FC = () => {
   const [isRecording, setIsRecording] = useState(true);
@@ -39,6 +40,10 @@ const ForgeRecorder: React.FC = () => {
     }
   ];
 
+  const handleAction = (actionName: string) => {
+    alert(`${actionName} action triggered. In a real app, this would open a configuration dialog or add a step.`);
+  };
+
   return (
     <div className="flex flex-col h-full bg-background">
       {/* Top Control Bar */}
@@ -50,10 +55,18 @@ const ForgeRecorder: React.FC = () => {
           </div>
           
           <div className="flex gap-1">
-            <button className="p-2 hover:bg-slate-700 rounded text-slate-300" title="Pause">
+            <button 
+              className="p-2 hover:bg-slate-700 rounded text-slate-300" 
+              title="Pause"
+              onClick={() => setIsRecording(!isRecording)}
+            >
               <Pause className="w-5 h-5" />
             </button>
-            <button className="p-2 hover:bg-slate-700 rounded text-red-400" title="Stop">
+            <button 
+              className="p-2 hover:bg-slate-700 rounded text-red-400" 
+              title="Stop"
+              onClick={() => { setIsRecording(false); alert('Recording stopped.'); }}
+            >
               <Square className="w-5 h-5 fill-current" />
             </button>
           </div>
@@ -61,13 +74,22 @@ const ForgeRecorder: React.FC = () => {
           <div className="h-6 w-px bg-slate-700 mx-2"></div>
 
           <div className="flex gap-2">
-            <button className="flex items-center gap-1 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-sm text-slate-200">
+            <button 
+              onClick={() => handleAction('Add Scenario')}
+              className="flex items-center gap-1 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-sm text-slate-200"
+            >
                <Plus className="w-4 h-4" /> Scenario
             </button>
-            <button className="flex items-center gap-1 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-sm text-slate-200">
+            <button 
+              onClick={() => handleAction('Add Assertion')}
+              className="flex items-center gap-1 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-sm text-slate-200"
+            >
                <Target className="w-4 h-4" /> Assert
             </button>
-             <button className="flex items-center gap-1 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-sm text-slate-200">
+             <button 
+              onClick={() => handleAction('Take Screenshot')}
+              className="flex items-center gap-1 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-sm text-slate-200"
+            >
                <Camera className="w-4 h-4" /> Screenshot
             </button>
           </div>
@@ -80,10 +102,10 @@ const ForgeRecorder: React.FC = () => {
               Chrome 86 <ChevronDown className="w-3 h-3 ml-1" />
             </span>
           </div>
-          <button className="px-4 py-1.5 text-sm text-slate-300 hover:text-white hover:bg-slate-700 rounded">Cancel</button>
-          <button className="px-4 py-1.5 text-sm bg-primary hover:bg-blue-600 text-white rounded font-medium flex items-center gap-2">
+          <Link to="/" className="px-4 py-1.5 text-sm text-slate-300 hover:text-white hover:bg-slate-700 rounded">Cancel</Link>
+          <Link to="/editor" className="px-4 py-1.5 text-sm bg-primary hover:bg-blue-600 text-white rounded font-medium flex items-center gap-2 transition-all hover:scale-105 active:scale-95">
             <Save className="w-4 h-4" /> Save
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -130,16 +152,28 @@ const ForgeRecorder: React.FC = () => {
           </div>
           {/* Action Toolbar */}
           <div className="p-2 border-t border-slate-700 bg-surface grid grid-cols-4 gap-1">
-            <button className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400">
+            <button 
+              onClick={() => handleAction('Add Page')}
+              className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400"
+            >
               <Plus className="w-4 h-4 mb-1" /> Add Page
             </button>
-            <button className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400">
+            <button 
+              onClick={() => handleAction('Navigate')}
+              className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400"
+            >
               <MoveRight className="w-4 h-4 mb-1" /> Navigate
             </button>
-            <button className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400">
+            <button 
+              onClick={() => handleAction('Wait')}
+              className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400"
+            >
               <Clock className="w-4 h-4 mb-1" /> Wait
             </button>
-            <button className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400">
+            <button 
+              onClick={() => handleAction('Manual Step')}
+              className="flex flex-col items-center justify-center py-2 hover:bg-slate-700 rounded text-xs text-slate-400"
+            >
               <MousePointer className="w-4 h-4 mb-1" /> Manual
             </button>
           </div>

@@ -4,22 +4,26 @@ import {
   Hammer, LayoutDashboard, Video, FileEdit, 
   ListTodo, Server, Cpu, Settings, Circle, 
   ChevronRight, ChevronLeft, Wifi, WifiOff,
-  GitBranch, XCircle, AlertTriangle, Check, Bell, Code2
+  GitBranch, XCircle, AlertTriangle, Check, Bell, Code2,
+  FileText
 } from 'lucide-react';
 import { useForgeStore } from '../stores/useForgeStore';
+import { useTranslation } from '../hooks/useTranslation';
 
 export const TFLayout: React.FC = () => {
   const { isConnected, enginePort, currentUser, toggleConnection } = useForgeStore();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const { t } = useTranslation();
 
   const navItems = [
-    { path: '/', icon: LayoutDashboard, label: 'Dashboard' },
-    { path: '/recorder', icon: Video, label: 'Recorder' },
-    { path: '/editor', icon: FileEdit, label: 'Editor' },
-    { path: '/results', icon: ListTodo, label: 'Results' },
-    { path: '/nodes', icon: Server, label: 'Nodes' },
-    { path: '/kernels', icon: Cpu, label: 'Kernels' },
-    { path: '/settings', icon: Settings, label: 'Settings' },
+    { path: '/', icon: LayoutDashboard, label: t('nav.dashboard') },
+    { path: '/scenarios', icon: FileText, label: t('nav.scenarios') },
+    { path: '/recorder', icon: Video, label: t('nav.recorder') },
+    { path: '/editor', icon: FileEdit, label: t('nav.editor') },
+    { path: '/results', icon: ListTodo, label: t('nav.results') },
+    { path: '/nodes', icon: Server, label: t('nav.nodes') },
+    { path: '/kernels', icon: Cpu, label: t('nav.kernels') },
+    { path: '/settings', icon: Settings, label: t('nav.settings') },
   ];
 
   return (
@@ -37,14 +41,14 @@ export const TFLayout: React.FC = () => {
             onClick={toggleConnection}
           >
             {isConnected ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-            <span>Engine: {isConnected ? `Connected (port ${enginePort})` : 'Disconnected'}</span>
+            <span>{t('status.engine')}: {isConnected ? `${t('status.connected')} (port ${enginePort})` : t('status.disconnected')}</span>
             <Circle className={`w-2 h-2 fill-current ${isConnected ? 'animate-pulse' : ''}`} />
           </div>
           <div className="flex items-center gap-2">
-            <span>Server: <span className="text-green-400">Online</span></span>
+            <span>{t('status.server')}: <span className="text-green-400">{t('status.online')}</span></span>
           </div>
           <div className="flex items-center gap-1 hover:text-white cursor-pointer transition-colors">
-            <span>User: {currentUser}</span>
+            <span>{t('status.user')}: {currentUser}</span>
             <span className="text-[10px]">▼</span>
           </div>
         </div>
@@ -77,7 +81,7 @@ export const TFLayout: React.FC = () => {
           
           <div className={`p-4 border-t border-slate-700 text-xs text-slate-500 flex items-center gap-2 overflow-hidden`}>
              <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-             <span className={`${sidebarCollapsed ? 'hidden' : 'block'}`}>Local Mode</span>
+             <span className={`${sidebarCollapsed ? 'hidden' : 'block'}`}>{t('status.localMode')}</span>
           </div>
           
           <button 
@@ -111,7 +115,7 @@ export const TFLayout: React.FC = () => {
           </div>
            <div className="flex items-center gap-1.5 text-slate-500 pl-2 border-l border-slate-700">
               <Check className="w-3 h-3" />
-              <span>System Ready</span>
+              <span>{t('status.systemReady')}</span>
            </div>
         </div>
 

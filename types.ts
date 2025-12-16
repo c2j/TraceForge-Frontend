@@ -27,6 +27,7 @@ export interface Scenario {
   id: string;
   name: string;
   pages: PageNode[];
+  tags?: string[];
 }
 
 export interface Kernel {
